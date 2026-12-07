@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: news-job
+
+spec:
+  backoffLimit: 1
+
+  template:
+    spec:
+      restartPolicy: Never
+
+      containers:
+        - name: news
+          image: news-agent:v2
+          imagePullPolicy: Never
+
+          env:
+            - name: TASK_JSON
+              value: '{"topic":"artificial intelligence","limit":5}'
